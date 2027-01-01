@@ -1,0 +1,249 @@
+GameAudioFollow 0.8.0 BÊTA
+==========================
+
+IMPORTANT pour les potards : il faut GoXLR Utility (voir "Passer à GoXLR
+Utility" plus bas). L'application officielle GoXLR ne permet pas de lire
+la position des potards. Tout le reste (routage, modes, Elgato)
+fonctionne aussi avec l'application officielle.
+
+Nouveau dans la 0.8 :
+  - Page "GoXLR" : Console (ta GoXLR en direct à l'écran), Mixer, Samples
+    (ajoute des sons de n'importe quel format), Réglages et routage.
+  - Page "Cartes son" : volume et muet de toutes tes cartes son,
+    Voicemeeter et SteelSeries Sonar compris.
+  - "Contrôle manuel" dans "Sources audio" : tout le son vers une sortie,
+    ou une source qui bascule entre deux sorties.
+  - Changement de sortie immédiat, et plus de coup de volume quand une
+    appli s'ouvre.
+  - Option "Bouton FX toujours activé".
+
+Page "GoXLR", onglet "Réglages et routage" : elle lance GoXLR Utility au
+démarrage s'il ne tourne pas, affiche tes potards, et te laisse changer
+de profil, couper un potard ou activer une route (ex. Music vers la
+Line Out), à la souris ou avec une touche Stream Deck. Voir "Page GoXLR"
+plus bas.
+
+Nouveau dans la 0.7 : tes potards GoXLR gardent le contrôle des volumes
+quand le son part sur les enceintes (Game règle les jeux, Music la
+musique, Chat Discord...). Voir "Potards GoXLR" plus bas.
+
+À quoi ça sert
+--------------
+Tu choisis la sortie audio de Windows (par exemple avec ton Stream Deck),
+et l'appli range automatiquement le son de chaque source au bon endroit.
+
+  Sortie Windows        Jeux    Music    Elgato 4K S    Discord   Système
+  --------------------  ------  -------  -------------  --------  -------
+  GoXLR (System...)     Game    Music    Game           Chat      System
+  Enceintes G560        G560    G560     G560           G560      G560
+
+  "Système" = le son de Windows (explorateur, paramètres, notifications).
+  Les "Sons système" de Windows (bips, alertes) ne peuvent pas être
+  déplacés seuls : l'appli te dit sur quelle sortie ils jouent. Ils
+  suivent la sortie Windows ; pour les fixer à la main : bouton
+  "Mélangeur de volume Windows" de l'onglet "Sources audio".
+
+  Nouveau : thème clair ou sombre (bouton en haut à droite).
+
+  - Un seul changement de sortie Windows suffit : tout se synchronise
+    tout de suite, et revient quand tu repasses sur l'autre sortie.
+  - Le micro de Discord n'est JAMAIS modifié : l'appli ne règle que les
+    sorties (le son), jamais les entrées. Ton micro GoXLR reste le même
+    dans les deux modes.
+  - La sortie par défaut de Windows n'est jamais modifiée par l'appli :
+    c'est toi qui la choisis, l'appli ne fait que l'observer.
+  - Les applis non concernées (navigateur, etc.) ne sont pas touchées.
+
+Prérequis : Windows 10 (version 1803 ou plus récente) ou Windows 11.
+Pas besoin des droits administrateur.
+
+
+Installation
+------------
+1. Double-clique sur GameAudioFollow-Setup-0.8.0-beta.exe.
+   - Si Windows affiche "Le Contrôle intelligent des applications a
+     bloqué...", il faut le désactiver pour installer : Sécurité Windows >
+     Contrôle des applications et du navigateur > Paramètres du Contrôle
+     intelligent des applications > Désactivé. C'est ton choix : ça réduit
+     un peu la protection de ton PC.
+   - Si Windows affiche "Windows a protégé votre ordinateur" : clique sur
+     "Informations complémentaires", puis "Exécuter quand même".
+2. Garde les options cochées, puis clique sur "Installer" (ou "Mettre à
+   jour" si une ancienne version est installée : tes réglages sont
+   gardés).
+3. L'icône (une manette violette) apparaît près de l'horloge. Fermer la
+   fenêtre ne quitte pas l'appli. Pour quitter : clic droit sur l'icône,
+   puis "Quitter".
+
+
+Réglages à vérifier une fois
+----------------------------
+1. Dans Discord : Paramètres > Voix et vidéo > Périphérique de SORTIE =
+   "Default" (Par défaut). Sinon, Discord choisit lui-même sa sortie et
+   l'appli ne peut pas le déplacer. Ne touche pas au périphérique
+   d'ENTRÉE : garde ton micro GoXLR.
+2. Dans tes jeux, la sortie audio doit aussi être "Par défaut" / "Système".
+3. Elgato 4K S : son son doit passer par "Écouter ce périphérique" de
+   Windows. Si la ligne "Elgato 4K" de l'appli indique "Écouter ce
+   périphérique désactivé" : clic droit dessus, puis "Activer".
+4. Dans l'appli, onglet "Sources audio", vérifie le "Mode actuel" en bleu.
+   Avec la GoXLR choisie dans Windows, il doit afficher :
+   Jeux → Game, Music → Music, Elgato 4K → Game, Discord → Chat.
+5. Si tu as utilisé la touche de bascule Music de la version 0.5, la
+   source Music est restée en "Manuel". Elle ne suit donc pas la sortie
+   Windows. Remets-la sur "Automatique" dans la colonne "Mode".
+
+
+Potards GoXLR (casque ou enceintes)
+-----------------------------------
+- Sur le casque (GoXLR) : rien ne change, la GoXLR gère les volumes.
+- Sur les enceintes : l'appli lit la position de tes potards dans GoXLR
+  Utility et règle le volume Windows des applis concernées :
+    potard Game  -> jeux et Elgato 4K S
+    potard Music -> musique
+    potard Chat  -> Discord
+    System       -> navigateur et autres applis
+  Le bouton mute d'un potard coupe aussi ses applis sur les enceintes.
+- Il faut que GoXLR Utility soit lancé. Sinon, l'appli ne touche à aucun
+  volume et l'indique en orange dans l'onglet "Sources audio".
+- Le pont des volumes ne fait que LIRE GoXLR Utility : il ne bouge
+  jamais tes potards et ne change aucun réglage de la GoXLR. Seuls les
+  boutons de la page "GoXLR" et les touches Stream Deck "GoXLR"
+  envoient une commande, et seulement quand tu cliques ou appuies.
+- Réglages (onglet "Sources audio") :
+    * colonne "Potard GoXLR" : quel potard règle quelle source ;
+    * case "Potards GoXLR -> volume..." : pour activer ou désactiver.
+      Désactiver rend aux applis leur volume d'avant ;
+    * "Courbe" : si le volume des enceintes monte trop vite ou trop
+      lentement par rapport au casque, essaie 1,5 ou 3.
+- Dans la ligne verte en haut de l'onglet, tu dois voir tes potards, par
+  exemple "Game (potard D) 78 % · Music (potard B) 50 %...". Bouge un
+  potard : le pourcentage doit changer.
+
+Passer à GoXLR Utility (nécessaire pour les potards)
+---------------------------------------------------
+GoXLR Utility est un logiciel gratuit et open source qui remplace
+l'application officielle GoXLR. Il fait la même chose, avec en plus une
+interface que d'autres logiciels peuvent lire.
+  1. Télécharge-le sur https://github.com/GoXLR-on-Linux/goxlr-utility
+     (section "Releases", fichier Windows .exe).
+  2. Quitte l'application officielle GoXLR (icône près de l'horloge >
+     Quitter) et retire-la du démarrage de Windows (Gestionnaire des
+     tâches > Démarrage). Les deux ne doivent pas piloter la GoXLR en
+     même temps.
+  3. Installe GoXLR Utility, lance-le, et vérifie tes potards, tes
+     routages et ton profil. Garde une copie de tes profils (Documents >
+     GoXLR) au cas où.
+  4. Dans GameAudioFollow, onglet "Sources audio" : la ligne du haut doit
+     passer au VERT et afficher tes potards ("Game (potard D) 78 %...").
+Tu préfères garder l'application officielle ? Une autre solution sans
+logiciel : un câble jack 3,5 mm de la sortie "Line Out" de la GoXLR vers
+l'entrée AUX des G560 (à l'arrière du caisson). Le son passe alors
+toujours par la GoXLR, et les potards marchent sur les enceintes.
+
+Page GoXLR
+----------
+- "Lancer GoXLR Utility au démarrage" (activé par défaut) : si GoXLR
+  Utility ne tourne pas quand GameAudioFollow démarre, il est lancé.
+  Jamais si l'application officielle GoXLR tourne. L'appli le trouve
+  toute seule ; sinon, indique goxlr-daemon.exe avec "Parcourir...".
+- "Ouvrir GoXLR Utility" : ouvre sa fenêtre de réglages.
+- Profil : choisis un profil puis "Charger le profil".
+- Potards : canal, volume, sourdine de chaque potard (A à D). Le bouton
+  "Couper" / "Rétablir" agit comme le bouton mute du potard.
+- Routage : la même grille que dans GoXLR Utility. Clic sur une case =
+  activer ou couper la route (rond plein = active).
+- Clic droit sur un potard ou une case de routage, ou bouton à côté du
+  profil : "Copier la commande Stream Deck".
+
+L'onglet "Sources audio"
+------------------------
+Une ligne par source. Pour chacune, trois modes :
+  - Automatique : suit la sortie Windows, selon le tableau plus haut.
+  - Non géré    : l'appli n'y touche jamais.
+  - Manuel      : sortie fixe que tu choisis dans la liste. Elle passe
+                  avant tout le reste, et l'appli ne la change jamais.
+Choisis le mode dans la colonne "Mode", ou directement une sortie dans la
+colonne "Sortie audio" (ce qui passe la source en Manuel).
+
+Clic droit sur une source :
+  - "Modifier la source" : ses applis, ses règles automatiques, et les
+    entrées écoutées (pour l'Elgato). Une règle s'écrit :
+    sortie Windows => sortie de la source
+    Exemple : *TC-HELICON* => Chat (*TC-HELICON*)
+  - "Ajouter à la source" : sur une appli qui n'a pas de source.
+  - "Copier une commande pour le Stream Deck" (voir plus bas).
+Les choix sont appliqués tout de suite et gardés après un redémarrage.
+
+
+Stream Deck
+-----------
+- Le plus simple : garde ta touche qui change la sortie Windows (GoXLR ou
+  enceintes). L'appli fait le reste toute seule, sans deuxième appui.
+- En plus, tu peux créer des touches qui forcent une source (clic droit
+  sur la source, puis "Copier une commande pour le Stream Deck"). Ensuite,
+  dans le logiciel Stream Deck, glisse l'action "Système > Ouvrir" et
+  colle la commande.
+  Attention : une touche "mettre sur..." passe la source en Manuel, elle
+  ne suit donc plus la sortie Windows. La commande "Remettre en
+  automatique" la fait de nouveau suivre.
+- Touches GoXLR (copie-les depuis la page "GoXLR") :
+    --goxlr-route Music LineOut       bascule la route Music -> Line Out
+    --goxlr-route Music LineOut on    (ou off) l'active / la coupe
+    --goxlr-profile "Mon profil"      charge un profil
+    --goxlr-mute Music                coupe / rétablit le potard de Music
+    --goxlr-volume Music 60           met le canal Music à 60 %
+  Sorties : Headphones (casque), BroadcastMix (stream), ChatMic,
+  Sampler, LineOut, StreamMix2. Entrées : Microphone, Chat, Music, Game,
+  Console, LineIn, System, Samples.
+
+
+Si quelque chose ne va pas
+--------------------------
+- Un jeu ou une appli affiche "N'a pas suivi" : sa sortie doit être
+  "Par défaut" dans ses propres options. Sinon, redémarre-la.
+- Onglet "Journal" > "Créer un rapport de diagnostic" : le fichier
+  apparaît sur le Bureau. Envoie-le avec le journal ("Ouvrir le dossier
+  du journal" > log.txt), avec une capture d'écran de l'onglet
+  "Sources audio".
+
+
+Ce que je te demande de tester
+------------------------------
+ 1. Mets Windows sur la GoXLR (System). Lance un jeu, Spotify, Discord et
+    l'Elgato. Vérifie avec les faders de la GoXLR : jeu sur Game, musique
+    sur Music, Elgato sur Game, Discord sur Chat.
+ 2. Passe Windows sur les G560 avec ton Stream Deck : tout doit passer sur
+    les enceintes en 1 ou 2 secondes, sans deuxième appui.
+ 3. Repasse sur la GoXLR : tout revient comme à l'étape 1.
+ 4. Pendant ces bascules, parle sur Discord : ton micro GoXLR doit
+    toujours être utilisé.
+ 5. Le navigateur et les applis non concernées gardent-ils leur sortie ?
+ 6. Redémarre le PC : l'appli revient-elle toute seule, avec les mêmes
+    réglages ?
+ 7. Potards : sur les enceintes, lance un jeu, Spotify et Discord. Bouge
+    les potards Game, Music et Chat : le volume de chacun change-t-il, sans
+    toucher aux autres ? Les boutons mute coupent-ils le bon son ?
+ 8. Repasse sur le casque : les volumes sont-ils normaux (gérés par la
+    GoXLR) ? Puis repasse sur les enceintes : y a-t-il un coup de volume ?
+ 9. Si quelque chose cloche avec les potards, envoie-moi le rapport de
+    diagnostic ET le fichier GameAudioFollow-goxlr-status.json qui
+    apparaît à côté, sur le Bureau.
+
+
+Désinstallation
+---------------
+Paramètres de Windows > Applications > Applications installées >
+GameAudioFollow > Désinstaller. Le désinstalleur remet d'abord chaque
+appli et l'Elgato sur leur réglage d'origine, puis supprime tout.
+
+
+Limites connues (bêta)
+----------------------
+- Le changement de sortie par application passe par des fonctions
+  internes de Windows, non documentées par Microsoft. Si une mise à jour
+  de Windows les casse, l'appli l'indique et ne modifie plus rien.
+- Windows n'accepte de déplacer une appli qu'une fois qu'elle a ouvert son
+  audio. Les tout premiers sons d'un jeu qui démarre peuvent donc sortir
+  sur l'ancienne sortie.
+- Changer la sortie de l'Elgato coupe son son environ 0,3 seconde.

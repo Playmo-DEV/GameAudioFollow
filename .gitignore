@@ -1,0 +1,18 @@
+# Sorties de compilation
+bin/
+obj/
+dist/
+test/out/
+
+# Fichiers générés par les tests et le diagnostic (contiennent la liste audio du PC)
+test/appdata/
+*diagnostic*.txt
+diag*.txt
+*goxlr-status.json
+*.png
+!res/*.png
+
+# Notes locales et installateur compile (publie dans les Releases)
+CLAUDE.md
+.claude/
+installateur/
